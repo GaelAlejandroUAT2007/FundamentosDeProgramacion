@@ -1,0 +1,44 @@
+def main():
+    tmp = 0
+    i = 0
+    j = 0
+    LS = 0
+    n = [[0] * 2 for _ in range(3)]
+    print("Numero (0,0): ", end="")
+    n[0][0] = int(input().strip())
+    print("Numero (0,1): ", end="")
+    n[0][1] = int(input().strip())
+    print("Numero (1,0): ", end="")
+    n[1][0] = int(input().strip())
+    print("Numero (1,1): ", end="")
+    n[1][1] = int(input().strip())
+    print("Numero (2,0): ", end="")
+    n[2][0] = int(input().strip())
+    print("Numero (2,1): ", end="")
+    n[2][1] = int(input().strip())
+    LS = 2
+    i = 0
+    while i<=LS - 1:
+        j = 0
+        while j<=LS - 1:
+            if n[j][0] > n[j + 1][0]:
+                tmp = n[j][0]
+                n[j][0] = n[j + 1][0]
+                n[j + 1][0] = tmp
+            if n[j][1] > n[j + 1][1]:
+                tmp = n[j][1]
+                n[j][1] = n[j + 1][1]
+                n[j + 1][1] = tmp
+            j += 1
+        i += 1
+    print()
+    print("Ordenado por columnas\n", end="")
+    print("Numero (0,0): " + str(n[0][0]))
+    print("Numero (0,1): " + str(n[0][1]))
+    print("Numero (1,0): " + str(n[1][0]))
+    print("Numero (1,1): " + str(n[1][1]))
+    print("Numero (2,0): " + str(n[2][0]))
+    print("Numero (2,1): " + str(n[2][1]))
+
+if __name__ == "__main__":
+    main()
