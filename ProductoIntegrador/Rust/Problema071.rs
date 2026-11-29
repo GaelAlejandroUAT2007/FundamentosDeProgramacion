@@ -1,0 +1,31 @@
+use std::io::{self, Write};
+
+fn leer() -> String {
+    io::stdout().flush().unwrap();
+    let mut s = String::new();
+    io::stdin().read_line(&mut s).unwrap();
+    s.trim().to_string()
+}
+
+fn main() {
+    let mut s: i32 = 0;
+    let mut i: i32 = 0;
+    let mut n: [i32; 5] = [0; 5];
+    print!("Numero 1: ");
+    n[(0) as usize] = leer().parse::<i32>().unwrap();
+    print!("Numero 2: ");
+    n[(1) as usize] = leer().parse::<i32>().unwrap();
+    print!("Numero 3: ");
+    n[(2) as usize] = leer().parse::<i32>().unwrap();
+    print!("Numero 4: ");
+    n[(3) as usize] = leer().parse::<i32>().unwrap();
+    print!("Numero 5: ");
+    n[(4) as usize] = leer().parse::<i32>().unwrap();
+    i = 0;
+    while i <= 4 {
+        s += n[(i) as usize];
+        i += 1;
+    }
+    println!();
+    println!("Suma: {}", s);
+}
